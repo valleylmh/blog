@@ -417,8 +417,8 @@ const args = process.argv.slice(2);
 const isPreviewMode = args.includes('preview'); // node wechat/wechatAutoPost.js preview
 
 publishArticle(
-  './docs/ai/articles/date/20261031.md',
-  './docs/public/images/articles/20261031/cover.png',
-  '让 AI 给我的《闪电出租车》做了一支宣传片',
+  './docs/ai/articles/date/20261213.md',
+  './docs/public/images/articles/20261213/cover.png',
+  '用 GPT-6.3 Astra 和 Gemini 4 Neon，把我的开源 AI 绘本生成器翻新一遍',
   isPreviewMode
 );
