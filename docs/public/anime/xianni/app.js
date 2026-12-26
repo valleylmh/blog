@@ -20,7 +20,7 @@ function eventHTML(e){
  <div class="event-top"><span class="event-number">${String(eventOrder.get(e.id)).padStart(3,'0')}</span><div class="event-heading"><p class="event-location">${esc(e.place)}</p><h3>${esc(e.title)}</h3></div><span class="realm-badge">${esc(e.realm)}</span></div>
  <div class="event-body"><p class="event-summary">${esc(e.summary)}</p>
  ${harm?`<div class="injury-record"><b>${esc(harm.kind)}</b><dl><div><dt>受创</dt><dd>${esc(harm.damage)}</dd></div><div><dt>脱险／恢复</dt><dd>${esc(harm.rescue)}</dd></div><div><dt>后果</dt><dd>${esc(harm.after)}</dd></div></dl></div>`:''}
- <div class="event-tagline">${e.tags.map(t=>`<span class="tag ${t}">${labels[t]}</span>`).join('')}${e.thread==='donglin'?'<span class="tag eastlin">东临星线</span>':''}</div></div>
+ ${window.cinema?.event(e.id) || ""}<div class="event-tagline">${e.tags.map(t=>`<span class="tag ${t}">${labels[t]}</span>`).join('')}${e.thread==='donglin'?'<span class="tag eastlin">东临星线</span>':''}</div></div>
  <details><summary>悟道、突破、对手与人物线</summary><div class="detail-body">
  ${e.cause?`<div class="detail-row"><b>前因</b><p>${esc(e.cause)}</p></div>`:''}
  ${e.epiphany?`<div class="detail-row insight-row"><b>在哪里悟道，悟了什么</b><p>${esc(e.epiphany)}</p></div>`:''}
@@ -85,14 +85,14 @@ const realmSteps=[
  ['第三步','空之四境',['空涅','空灵','空玄','空劫'],'体系顺序不等于王林每一境均停留多年：六本源破门直达空灵中期；绿魔之局又连续渡玄劫。'],
  ['第四步之途','尊阳与九桥',['大天尊层次','踏天九桥','踏天'],'金尊、天尊、跃天尊等属于仙罡战力与空劫层次；实际修为、尊阳、古族身体与分身要合看。']
 ];
-$('#realm-map').innerHTML=realmSteps.map(([title,sub,chain,note])=>`<div class="realm-step"><h3>${title}<small>${sub}</small></h3><div><div class="realm-chain">${chain.map(esc).join('<em>→</em>')}</div><p>${esc(note)}</p></div></div>`).join('');
+$('#realm-map').innerHTML=realmSteps.map(([title,sub,chain,note],i)=>`<div class="realm-step"><h3>${title}<small>${sub}</small></h3><div><div class="realm-chain">${chain.map(esc).join('<em>→</em>')}</div><p>${esc(note)}</p>${window.cinema?.realm(i)||""}</div></div>`).join('');
 
 $('#love-routes').innerHTML=`<div class="route-intro"><h3>三条主线，各自有起点与结局</h3><p>路线条目可直接回到对应的小说事件。图中的角色造型和 AI 插画不决定原著的人物关系。</p></div><div class="love-route-grid">${data.loveRoutes.map(route=>`<article class="love-route"><h3>${esc(route.name)}</h3><p class="route-description">${esc(route.description)}</p><ol>${route.steps.map(([id,title,text])=>`<li>${eventLink(id,title)}<p>${esc(text)}</p></li>`).join('')}</ol></article>`).join('')}</div><div class="side-affection"><b>仍要单独辨认的情感支线</b><p>西子凤对王林的情意与王林的关照，见${eventLink('n80','西子凤的苦难')}；姚惜雪的核心是${eventLink('n34','恩怨与因果收束')}；红蝶首先是${eventLink('n14','天骄对手')}，后又与清水及故人回望相连。没有将所有女性故人写成已确立的道侣。</p></div>`;
 
 $('#insight-list').innerHTML=`<div class="insight-table"><div class="insight-table-head"><b>地点</b><b>感悟与力量变化</b></div>${data.events.filter(e=>e.epiphany).map(e=>`<div class="insight-table-row"><div><span>${esc(e.place)}</span>${eventLink(e.id,e.title)}</div><p>${esc(e.epiphany)}</p></div>`).join('')}</div>`;
 const cultivation=window.CULTIVATION;
 $('#cultivation-nav').innerHTML=cultivation.map((r,i)=>`<a href="#rank-${i+1}">${esc(r.realm)}</a>`).join('');
-$('#cultivation-list').innerHTML=cultivation.map((r,i)=>`<article class="rank-card" id="rank-${i+1}"><header><span class="rank-index">${String(i+1).padStart(2,'0')}</span><div><p class="rank-from">${esc(r.from)} →</p><h3>${esc(r.realm)}</h3></div><span class="rank-kind">${esc(r.kind)}</span></header><p class="rank-place">${esc(r.place)}</p><p class="rank-scene">${esc(r.scene)}</p><div class="rank-key"><b>突破契机</b><p>${esc(r.key)}</p></div><h4>这一程遇到的强敌</h4>${foesHTML(r.foes)}${r.note?`<p class="rank-note">${esc(r.note)}</p>`:''}<div class="rank-events"><b>展开看具体场景、受创与关系变化</b>${(r.events||[r.event]).map(id=>eventLink(id)).join('')}</div></article>`).join('');
+$('#cultivation-list').innerHTML=cultivation.map((r,i)=>`<article class="rank-card" id="rank-${i+1}"><header><span class="rank-index">${String(i+1).padStart(2,'0')}</span><div><p class="rank-from">${esc(r.from)} →</p><h3>${esc(r.realm)}</h3></div><span class="rank-kind">${esc(r.kind)}</span></header><p class="rank-place">${esc(r.place)}</p><p class="rank-scene">${esc(r.scene)}</p><div class="rank-key"><b>突破契机</b><p>${esc(r.key)}</p></div><h4>这一程遇到的强敌</h4>${foesHTML(r.foes)}${r.note?`<p class="rank-note">${esc(r.note)}</p>`:''}${window.cinema?.rank(i)||""}<div class="rank-events"><b>展开看具体场景、受创与关系变化</b>${(r.events||[r.event]).map(id=>eventLink(id)).join('')}</div></article>`).join('');
 
 // 人物关系图由 relationships.js 渲染，保留故事事件的统一跳转。
 
@@ -103,7 +103,7 @@ for(const p of data.people){
  if(p.name==='十三与谢青'){p.name='十三、谢青与西子凤';p.text='十三承接妖灵之地的传道，谢青在洞府谜局中与师尊诀别；西子凤曾受救助、被收为弟子，她的情意与师徒身份均需保留。';p.events=[['n19','十三'],['e25','谢青诀别'],['n80','救助西子凤']];}
  if(p.name==='司徒南')p.events=[['e03','舍力救命'],['e13','婴变后归来'],['e26','转世仙罡']];
 }
-$('#people-grid').innerHTML=data.people.map(p=>`<article class="person">${p.image?`<img src="${p.image}" alt="${esc(p.alt||p.name+'动画形象参考')}" loading="lazy" width="640" height="360">`:''}<div class="person-text"><p class="person-meta">${esc(p.type)}</p><h3>${esc(p.name)}${p.alias?`<small>${esc(p.alias)}</small>`:''}</h3><p>${esc(p.text)}</p><div class="person-links">${p.events.map(([id,label])=>eventLink(id,label)).join('')}</div></div></article>`).join('');
+$('#people-grid').innerHTML=data.people.map(p=>`<article class="person">${p.image?`<img src="${p.image}" alt="${esc(p.alt||p.name+'动画形象参考')}" loading="lazy" width="640" height="360">`:''}<div class="person-text"><p class="person-meta">${esc(p.type)}</p><h3>${esc(p.name)}${p.alias?`<small>${esc(p.alias)}</small>`:''}</h3><p>${esc(p.text)}</p>${window.cinema?.person(p.name)||""}<div class="person-links">${p.events.map(([id,label])=>eventLink(id,label)).join('')}</div></div></article>`).join('');
 $('#source-list').innerHTML=data.sources.map((s,i)=>`<li id="source-${i+1}"><a href="${s.url}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a> — ${esc(s.note)}</li>`).join('');
 if(data.hero){$('#intro-art').hidden=false;$('#intro-art').innerHTML=`<img src="${data.hero}" alt="王林动画版人物参考" width="846" height="897"><figcaption>王林 · 动画形象参考</figcaption>`;}
 $('#image-credit').textContent=data.imageCredit||'';
