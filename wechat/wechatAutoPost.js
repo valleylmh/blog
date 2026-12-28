@@ -417,8 +417,8 @@ const args = process.argv.slice(2);
 const isPreviewMode = args.includes('preview'); // node wechat/wechatAutoPost.js preview
 
 publishArticle(
-  './docs/ai/articles/date/20261213.md',
-  './docs/public/images/articles/20261213/cover.png',
-  '用 GPT-6.3 Astra 和 Gemini 4 Neon，把我的开源 AI 绘本生成器翻新一遍',
+  './docs/ai/articles/date/20261227.md',
+  './docs/public/images/articles/20261227/cover.png',
+  '2026 年度总结：生活没有标准答案',
   isPreviewMode
 );

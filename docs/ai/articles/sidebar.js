@@ -22,6 +22,7 @@ module.exports = [
             { text: '不知不觉 364 本了：绘本馆的 4576 张画，与冲刺 500 本的小目标', link: "date/20261017_2045.md" },
             { text: '让 AI 给我的《闪电出租车》做了一支宣传片', link: "date/20261031.md" },
             { text: '用 GPT-6.3 Astra 和 Gemini 4 Neon，把我的开源 AI 绘本生成器彻底翻新了一遍', link: "date/20261213.md" },
+            { text: '2026 年度总结：生活没有标准答案', link: "date/20261227.md" },
         ]
     },
 ]
